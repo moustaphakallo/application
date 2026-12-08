@@ -32,5 +32,13 @@ cd client
 npm run build
 ```
 
-Vercel deployment can use `client/` as its root directory. `client/vercel.json` enables client-side route refreshes. Deploy the Express API separately to a Node.js host, then set `VITE_API_URL` in the Vercel project to that public API URL ending in `/api` (for example, `https://api.example.com/api`). On the API host, set `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_URL` to the exact public Vercel origin. Configure the shop/admin credentials there as well, then run `npm run seed` from the backend deployment to create the admin account and sample products.
+## Deploy to Vercel
+
+Deploy the frontend and API as separate Vercel projects:
+
+- Set the frontend project root to `client/`. Set `VITE_API_URL` to the API's public URL ending in `/api` (for example, `https://api.example.com/api`). `client/vercel.json` enables client-side route refreshes.
+- Set the API project root to `server/`. Vercel serves the Express app exported from `src/server.js`.
+- Add the backend variables in the API project's Vercel settings: `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL` (the exact frontend origin), `SHOP_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_PIN`, and `ADMIN_PHONE`.
+- Add `VITE_API_URL` to the frontend project's Vercel settings. Redeploy after changing environment variables.
+- Never commit `.env` files. After configuring the backend environment, run `npm run seed` from the backend project to create the admin account and sample products.
 # application

@@ -1,0 +1,22 @@
+export const productPreview = [
+  { name: 'Blue Sneakers', price: 12000, imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff' },
+  { name: 'Classic Wristwatch', price: 18500, imageUrl: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d' },
+  { name: 'Leather Backpack', price: 24000, imageUrl: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62' },
+  { name: 'Wireless Headphones', price: 32000, imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e' },
+  { name: 'Everyday Sunglasses', price: 9500, imageUrl: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083' },
+  { name: 'Cotton T-Shirt', price: 6500, imageUrl: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab' },
+  { name: 'Running Shoes', price: 27000, imageUrl: 'https://images.unsplash.com/photo-1491553895911-0055eca6402d' },
+  { name: 'Canvas Tote Bag', price: 4500, imageUrl: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7' },
+  { name: 'Minimalist Watch', price: 22000, imageUrl: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30' },
+  { name: 'Digital Camera', price: 58000, imageUrl: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f' },
+  { name: 'Leather Handbag', price: 28000, imageUrl: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3' },
+  { name: 'Shoulder Bag', price: 19500, imageUrl: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa' },
+  { name: 'Casual Jacket', price: 34000, imageUrl: 'https://images.unsplash.com/photo-1551028719-00167b16eac5' },
+  { name: 'Summer Dress', price: 16500, imageUrl: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d' },
+  { name: 'Smartphone', price: 95000, imageUrl: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9' },
+  { name: 'Wireless Earbuds', price: 22000, imageUrl: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab' },
+  { name: 'Studio Headphones', price: 36500, imageUrl: 'https://images.unsplash.com/photo-1583394838336-acd977736f90' },
+  { name: 'Casual Shirt', price: 11000, imageUrl: 'https://images.unsplash.com/photo-1523398002811-999ca8dec234' },
+  { name: 'Smart Watch', price: 42000, imageUrl: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12' },
+  { name: 'Lightweight Blouse', price: 12500, imageUrl: 'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c' }
+];
