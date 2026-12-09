@@ -23,7 +23,7 @@ copy .env.example .env
 npm run dev
 ```
 
-Set `VITE_API_URL` in `client/.env` to the backend API root (for example `http://localhost:5000/api`).
+The Vite development server proxies `/api` requests to `http://localhost:5000`, so the example environment works with the backend started locally. For a separately hosted backend, set `VITE_API_URL` in `client/.env` to its API root (for example `https://api.example.com/api`).
 
 ## Build
 
@@ -37,8 +37,8 @@ npm run build
 Deploy the frontend and API as separate Vercel projects:
 
 - Set the frontend project root to `client/`. Set `VITE_API_URL` to the API's public URL ending in `/api` (for example, `https://api.example.com/api`). `client/vercel.json` enables client-side route refreshes.
-- Set the API project root to `server/`. Vercel serves the Express app exported from `src/server.js`.
+- Set the API project root to `server/`. Vercel serves the Express app through `api/index.js`; `vercel.json` routes API requests to that function.
 - Add the backend variables in the API project's Vercel settings: `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL` (the exact frontend origin), `SHOP_USERNAME`, `ADMIN_PASSWORD`, `ADMIN_PIN`, and `ADMIN_PHONE`.
-- Add `VITE_API_URL` to the frontend project's Vercel settings. Redeploy after changing environment variables.
-- Never commit `.env` files. After configuring the backend environment, run `npm run seed` from the backend project to create the admin account and sample products.
+- Add `VITE_API_URL` to the frontend project's Vercel settings, using the API project's production URL with `/api` appended (for example, `https://your-api.vercel.app/api`). Redeploy the frontend after changing environment variables.
+- Never commit `.env` files. After configuring the backend environment, run `npm run seed` from the backend project with the production `MONGODB_URI` to create the admin account and sample products. The public catalog is served by `GET /api/products`.
 # application
