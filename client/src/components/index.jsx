@@ -227,7 +227,7 @@ export function ProductForm({ initialValues = {}, onSubmit, submitting, error })
     <label className="field"><span className="field-label">Description</span><textarea name="description" rows="3" value={values.description} onChange={change} /></label>
     <div className="form-grid"><Input label="Price (₦)" name="price" type="number" min="1" value={values.price} onChange={change} required />
       <Input label="Stock" name="stock" type="number" min="0" value={values.stock} onChange={change} required /></div>
-    <Input label="Image URL" name="imageUrl" type="url" value={values.imageUrl} onChange={change} placeholder="https://..." />
+    <Input label="Image URL" name="imageUrl" type="url" value={values.imageUrl} onChange={change} placeholder="https://..." hint="Use a publicly accessible image URL. Local files and private links will not display on Vercel." />
     {values.imageUrl && <img className="form-image-preview" src={values.imageUrl} alt="Product preview" onError={(event) => { event.currentTarget.style.display = 'none'; }} />}
     <Button type="submit" loading={submitting}>{initialValues.id || initialValues._id ? 'Save changes' : 'Create product'}</Button>
   </form>;

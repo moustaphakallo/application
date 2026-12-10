@@ -4,16 +4,19 @@ const connectDB = require('./config/db');
 const AppError = require('./utils/AppError');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
-const authRoutes = require('./routes/authRoutes');
-const userRoutes = require('./routes/userRoutes');
-const walletRoutes = require('./routes/walletRoutes');
-const productRoutes = require('./routes/productRoutes');
-const orderRoutes = require('./routes/orderRoutes');
-const adminRoutes = require('./routes/adminRoutes');
+const authRoutes = require('./routes/auth.Routes');
+const userRoutes = require('./routes/user.Routes');
+const walletRoutes = require('./routes/wallet.Routes');
+const productRoutes = require('./routes/product.Routes');
+const orderRoutes = require('./routes/order.Routes');
+const adminRoutes = require('./routes/admin.Routes');
 
 const app = express();
-const corsOptions = process.env.CLIENT_URL
-  ? { origin: process.env.CLIENT_URL }
+const clientUrl = process.env.CLIENT_URL
+  ? process.env.CLIENT_URL.trim().replace(/\/+$/, '')
+  : '';
+const corsOptions = clientUrl
+  ? { origin: clientUrl }
   : {};
 
 app.use(cors(corsOptions));

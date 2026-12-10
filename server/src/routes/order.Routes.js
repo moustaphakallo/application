@@ -6,7 +6,7 @@ const {
   getOrder,
   payOrder,
   cancelOrder
-} = require('../controllers/orderController');
+} = require('../controllers/order.Controller');
 
 const router = express.Router();
 router.use(auth);

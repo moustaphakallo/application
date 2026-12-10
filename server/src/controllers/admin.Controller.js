@@ -3,7 +3,7 @@ const Product = require('../models/Product');
 const Order = require('../models/Order');
 const Transaction = require('../models/Transaction');
 const AppError = require('../utils/AppError');
-const { productView } = require('./productController');
+const { productView } = require('./product.Controller');
 
 async function stats(req, res) {
   const [users, pending, paid, cancelled, revenueResult, transactions] = await Promise.all([

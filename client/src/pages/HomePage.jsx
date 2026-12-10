@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { getProducts } from '../api/productApi';
 import { apiRequest } from '../api/client';
 import { useCart } from '../context/CartContext';
-import { Alert, EmptyState, Loader, ProductCard } from '../components';
-import { formatMoney } from '../utils/formatMoney';
+import { Alert, EmptyState, Loader } from '../components';
+import ProductList from '../components/ProductList';
 import { productPreview } from '../data/productPreview';
 
 export default function HomePage() {
@@ -50,25 +50,11 @@ export default function HomePage() {
       </div>
       {previewMode && <Alert type="info" message="Preview catalog only — these sample products cannot be purchased until the API is connected." />}
       {loading ? <Loader text="Finding something good..." /> : products.length
-        ? <div className="product-grid">{products.map((product, index) => previewMode
-          ? <PreviewProductCard key={product.name} product={product} />
-          : <ProductCard key={product.id || product._id || index} product={product} onAddToCart={addItem} />)}</div>
+        ? <ProductList products={products} previewMode={previewMode} onAddToCart={addItem} />
         : <EmptyState title="No products yet" message="Check back soon — something lovely is on its way." />}
     </section>
     <section className="shop-promo"><div><span className="eyebrow">PAY YOUR WAY</span><h2>One wallet. So many possibilities.</h2><p>Top up, check out, or send money to someone you know — all in one place.</p></div><Link to="/wallet" className="text-link">Explore your wallet <span>→</span></Link></section>
   </main>;
-}
-
-function PreviewProductCard({ product }) {
-  return <article className="product-card">
-    <div className="product-image-wrap">
-      <img src={product.imageUrl} alt={product.name} loading="lazy" />
-    </div>
-    <div className="product-card-body">
-      <span className="product-name">{product.name}</span>
-      <div className="product-card-bottom"><strong>{formatMoney(product.price)}</strong></div>
-    </div>
-  </article>;
 }
 
 function ShoppingBagIcon() {

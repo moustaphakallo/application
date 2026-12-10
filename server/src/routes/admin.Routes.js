@@ -7,7 +7,7 @@ const {
   listOrders,
   listTransactions,
   listProducts
-} = require('../controllers/adminController');
+} = require('../controllers/admin.Controller');
 
 const router = express.Router();
 router.use(auth, requireAdmin);
